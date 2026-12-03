@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand-mark">SR</div>
+    <div>
+      <h1>Student Registration</h1>
+      <p>Student information and enrollment form</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow">STUDENT PORTAL</span>
+      <h2>Application form</h2>
+      <p>Please complete all required fields. Your information will be saved in this browser.</p>
+    </section>
+
+    <form id="registrationForm" novalidate>
+      <section class="form-section">
+        <div class="section-heading"><span>01</span><div><h3>Personal details</h3><p>Basic information about the applicant</p></div></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="fullName">Full name <b>*</b></label>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name" required>
+            <small class="error" id="fullNameError"></small>
+          </div>
+          <div class="field">
+            <label for="dob">Date of birth <b>*</b></label>
+            <input type="date" id="dob" name="dob" required>
+            <small class="error" id="dobError"></small>
+          </div>
+          <div class="field">
+            <label for="gender">Gender <b>*</b></label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option>
+            </select>
+            <small class="error" id="genderError"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email address <b>*</b></label>
+            <input type="email" id="email" name="email" placeholder="name@example.com" required>
+            <small class="error" id="emailError"></small>
+          </div>
+          <div class="field">
+            <label for="phone">Mobile number <b>*</b></label>
+            <input type="tel" id="phone" name="phone" maxlength="10" placeholder="10-digit mobile number" required>
+            <small class="error" id="phoneError"></small>
+          </div>
+          <div class="field full-width">
+            <label for="address">Address <b>*</b></label>
+            <textarea id="address" name="address" rows="3" placeholder="Enter your complete address" required></textarea>
+            <small class="error" id="addressError"></small>
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span>02</span><div><h3>Education details</h3><p>Your current or most recent qualification</p></div></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="qualification">Current qualification <b>*</b></label>
+            <select id="qualification" name="qualification" required>
+              <option value="">Select qualification</option>
+              <option>SSLC / 10th</option><option>PUC / 12th</option><option>Diploma</option>
+              <option>Undergraduate</option><option>Postgraduate</option><option>Other</option>
+            </select>
+            <small class="error" id="qualificationError"></small>
+          </div>
+          <div class="field">
+            <label for="course">Course / stream <b>*</b></label>
+            <input type="text" id="course" name="course" placeholder="e.g. Computer Science" required>
+            <small class="error" id="courseError"></small>
+          </div>
+          <div class="field">
+            <label for="institution">College / institution <b>*</b></label>
+            <input type="text" id="institution" name="institution" placeholder="Enter institution name" required>
+            <small class="error" id="institutionError"></small>
+          </div>
+          <div class="field">
+            <label for="year">Year of study</label>
+            <select id="year" name="year">
+              <option value="">Select year (if applicable)</option>
+              <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Completed</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="score">Percentage / CGPA</label>
+            <input type="text" id="score" name="score" placeholder="e.g. 85% or 8.5 CGPA">
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <div class="section-heading"><span>03</span><div><h3>Account details</h3><p>Create a username and password for this form demo</p></div></div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="username">Username <b>*</b></label>
+            <input type="text" id="username" name="username" placeholder="Choose a username" required>
+            <small class="error" id="usernameError"></small>
+          </div>
+          <div class="field">
+            <label for="password">Password <b>*</b></label>
+            <input type="password" id="password" name="password" placeholder="At least 6 characters" required>
+            <small class="error" id="passwordError"></small>
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm password <b>*</b></label>
+            <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Enter password again" required>
+            <small class="error" id="confirmPasswordError"></small>
+          </div>
+        </div>
+        <p class="privacy-note"><span>ⓘ</span> Demo note: Passwords are checked in your browser and are never saved. This is not a real login system.</p>
+      </section>
+
+      <div class="form-footer">
+        <label class="terms"><input type="checkbox" id="agree"> <span>I confirm that the information provided is correct. <b>*</b></span></label>
+        <small class="error" id="agreeError"></small>
+        <div class="actions">
+          <button type="reset" class="btn btn-light" id="resetBtn">Clear form</button>
+          <button type="submit" class="btn btn-primary">Submit registration <span>→</span></button>
+        </div>
+      </div>
+    </form>
+
+    <section class="saved-section">
+      <div class="saved-heading">
+        <div><h3>Saved registrations</h3><p>Applications saved in this browser only</p></div>
+        <button type="button" id="clearSaved" class="text-button">Clear all</button>
+      </div>
+      <div id="savedList" class="saved-list"><p class="empty-state">No registrations saved yet.</p></div>
+    </section>
+    <div id="successMessage" class="success-message" role="status" aria-live="polite"></div>
+  </main>
+
+  <footer>Student Registration Form · Web Technology Lab</footer>
+  <script src="script.js"></script>
+</body>
+</html>
